@@ -1,11 +1,11 @@
 /* commadotted v2 — cleaned static implementation, no external dependencies. */
 
-// Update these four entries with the company's real details before publishing.
 const CONTACTS = {
-  phone: { label: 'Укажите номер телефона', href: '' },
-  telegram: { label: '@your_username', href: '' },
-  whatsapp: { label: 'Укажите номер', href: '' },
-  max: { label: 'Укажите аккаунт', href: '' }
+  phone: { label: '+79033547258', href: 'tel:+79033547258' },
+  telegram: { label: '@real4youreal4me', href: 'https://t.me/real4youreal4me' },
+  whatsapp: { label: '+79033547258 (Тимур)', href: 'https://wa.me/79033547258' },
+  // MAX opens the official service; the direct profile/chat URL was not supplied.
+  max: { label: '+79033547258 (Тимур)', href: 'https://max.ru/' }
 };
 
 const helpButton = document.querySelector('#help-button');
@@ -13,6 +13,19 @@ const contactPanel = document.querySelector('#contact-panel');
 const panelClose = document.querySelector('#panel-close');
 const menuToggle = document.querySelector('#menu-toggle');
 const primaryNav = document.querySelector('#primary-nav');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Release the initial page veil on the next frames for a calm entrance sequence.
+if (!reducedMotion) {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.documentElement.classList.remove('page-preload');
+    document.documentElement.classList.add('page-entered');
+  }));
+} else {
+  document.documentElement.classList.remove('page-preload');
+}
+const contactAnimationMs = reducedMotion ? 0 : 360;
+let contactCloseTimer = null;
 
 function setText(element, value) {
   if (element) element.textContent = value;
@@ -41,22 +54,51 @@ function closeMenu() {
 }
 
 function closeContacts(restoreFocus = false) {
-  contactPanel.hidden = true;
-  document.body.classList.remove('contacts-open');
+  if (contactPanel.hidden) {
+    if (restoreFocus) helpButton.focus({ preventScroll: true });
+    return;
+  }
+
+  if (contactPanel.classList.contains('is-closing')) {
+    if (restoreFocus) helpButton.focus({ preventScroll: true });
+    return;
+  }
+
+  contactPanel.classList.add('is-closing');
+  contactPanel.setAttribute('aria-hidden', 'true');
+  document.body.classList.add('contacts-closing');
   helpButton.setAttribute('aria-expanded', 'false');
-  if (restoreFocus) helpButton.focus({ preventScroll: true });
+
+  if (restoreFocus || contactPanel.contains(document.activeElement)) {
+    helpButton.focus({ preventScroll: true });
+  }
+
+  contactCloseTimer = window.setTimeout(() => {
+    contactPanel.hidden = true;
+    contactPanel.classList.remove('is-closing');
+    contactPanel.removeAttribute('aria-hidden');
+    document.body.classList.remove('contacts-open', 'contacts-closing');
+    contactCloseTimer = null;
+  }, contactAnimationMs);
 }
 
 function openContacts() {
   closeMenu();
+  if (contactCloseTimer !== null) {
+    window.clearTimeout(contactCloseTimer);
+    contactCloseTimer = null;
+  }
+  contactPanel.classList.remove('is-closing');
+  contactPanel.removeAttribute('aria-hidden');
   contactPanel.hidden = false;
+  document.body.classList.remove('contacts-closing');
   document.body.classList.add('contacts-open');
   helpButton.setAttribute('aria-expanded', 'true');
   panelClose.focus({ preventScroll: true });
 }
 
 function toggleContacts() {
-  if (contactPanel.hidden) openContacts();
+  if (contactPanel.hidden || contactPanel.classList.contains('is-closing')) openContacts();
   else closeContacts();
 }
 
@@ -89,8 +131,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+if (!reducedMotion && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('js-motion');
   const observer = new IntersectionObserver((entries, currentObserver) => {
     for (const entry of entries) {
@@ -104,7 +145,62 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
 }
 
-// The header remains fixed at the top as a floating navigation bar.
+// The header remains sticky at the top as a floating navigation bar.
+
+// Interactive ecosystem orbit: selecting a node updates the central explanation.
+const orbitNodes = [...document.querySelectorAll('[data-orbit-node]')];
+const coreCard = document.querySelector('#ecosystem-core');
+const coreCaption = document.querySelector('[data-core-caption]');
+const coreDetail = document.querySelector('[data-core-detail]');
+const orbitDetails = {
+  data: {
+    caption: 'DATA / INSIGHTS',
+    detail: 'Данные и аналитика объединяют метрики в целостную картину и помогают принимать решения на основе фактов.'
+  },
+  crm: {
+    caption: 'CRM / AUTOMATION',
+    detail: 'CRM связывает клиентские сценарии, процессы и интеграции, чтобы коммуникация оставалась последовательной.'
+  },
+  media: {
+    caption: 'MEDIA / CHANNELS',
+    detail: 'Каналы и коммуникации сопровождают аудиторию на всём клиентском пути — от первого контакта до повторного выбора.'
+  },
+  cx: {
+    caption: 'CX / EXPERIENCE',
+    detail: 'Клиентский опыт соединяет точки контакта в понятное и непрерывное взаимодействие с брендом.'
+  }
+};
+const defaultCoreContent = {
+  caption: 'ONE CONNECTED SYSTEM',
+  detail: 'Выберите точку орбиты, чтобы увидеть её роль в экосистеме.'
+};
+
+function selectOrbitNode(node) {
+  const key = node.dataset.orbitNode;
+  const isAlreadySelected = node.getAttribute('aria-pressed') === 'true';
+  orbitNodes.forEach((item) => {
+    item.setAttribute('aria-pressed', 'false');
+    item.classList.remove('is-active');
+  });
+
+  const content = isAlreadySelected ? defaultCoreContent : orbitDetails[key];
+  if (!content) return;
+
+  if (!isAlreadySelected) {
+    node.setAttribute('aria-pressed', 'true');
+    node.classList.add('is-active');
+  }
+  coreCard?.classList.toggle('has-selection', !isAlreadySelected);
+  setText(coreCaption, content.caption);
+  setText(coreDetail, content.detail);
+
+  if (coreCard && !reducedMotion) {
+    coreCard.classList.remove('is-changing');
+    requestAnimationFrame(() => coreCard.classList.add('is-changing'));
+  }
+}
+
+orbitNodes.forEach((node) => node.addEventListener('click', () => selectOrbitNode(node)));
 
 // Interactive sheen is enabled only for mouse/trackpad devices.
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {

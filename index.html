@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="page-preload">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#09090a">
   <meta name="description" content="commadotted — BDM MarTech: стратегия, технологии и маркетинговые коммуникации в одной системе.">
   <title>commadotted — BDM MarTech</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="128x128">
+  <link rel="apple-touch-icon" href="assets/favicon.png" sizes="128x128">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,7 +18,7 @@
   <header class="site-header" id="site-header">
     <div class="header-inner glass-surface">
       <a class="brand" href="#about" aria-label="commadotted — на главную">
-        <img class="brand-mark" src="assets/mark.svg" alt="" width="34" height="34">
+        <img class="brand-mark" src="assets/comma.jpg" alt="" width="34" height="34">
         <span class="brand-name">commadotted<span class="brand-period">.</span></span>
       </a>
 
@@ -29,7 +30,7 @@
 
       <div class="header-actions">
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="primary-nav" aria-expanded="false">
-          <span></span><span></span>
+          <span></span><span></span><span></span>
         </button>
         <button class="help-button" id="help-button" type="button" aria-label="Открыть контакты" aria-controls="contact-panel" aria-expanded="false">?</button>
       </div>
@@ -64,7 +65,7 @@
             <span class="contact-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
-        <p class="contact-note">Контактные данные обновляются в <code>app.js</code>.</p>
+        <p class="contact-note">Выберите удобный канал — будем на связи.</p>
       </section>
     </div>
   </header>
@@ -76,20 +77,42 @@
         <p class="hero-lead">commadotted помогает выстраивать маркетинг как связанную систему: от стратегии и клиентского опыта до данных, автоматизации и роста.</p>
       </div>
 
-      <div class="hero-visual reveal" aria-label="Визуальная схема экосистемы commadotted">
+      <div class="hero-visual reveal" role="group" aria-label="Интерактивная визуальная схема экосистемы commadotted">
         <div class="visual-orbit orbit-outer" aria-hidden="true"></div>
         <div class="visual-orbit orbit-inner" aria-hidden="true"></div>
         <div class="visual-glow" aria-hidden="true"></div>
-        <div class="orbit-node orbit-node--top" aria-hidden="true"><span class="node-dot"></span> DATA</div>
-        <div class="orbit-node orbit-node--right" aria-hidden="true"><span class="node-dot"></span> CRM</div>
-        <div class="orbit-node orbit-node--bottom" aria-hidden="true"><span class="node-dot"></span> MEDIA</div>
-        <div class="orbit-node orbit-node--left" aria-hidden="true"><span class="node-dot"></span> CX</div>
-        <div class="core-card glass-surface">
+        <svg class="orbit-connections" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="orbit-line-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff66ff" stop-opacity=".08" />
+              <stop offset=".52" stop-color="#ff66ff" stop-opacity=".78" />
+              <stop offset="1" stop-color="#8c20e6" stop-opacity=".1" />
+            </linearGradient>
+          </defs>
+          <path class="connection-path connection-path--top" d="M300 70 C300 130 300 170 300 232" />
+          <path class="connection-path connection-path--right" d="M548 300 C490 300 448 300 368 300" />
+          <path class="connection-path connection-path--bottom" d="M300 536 C300 470 300 430 300 368" />
+          <path class="connection-path connection-path--left" d="M52 300 C110 300 152 300 232 300" />
+          <circle class="connection-beacon" cx="300" cy="70" r="3" />
+          <circle class="connection-beacon" cx="548" cy="300" r="3" />
+          <circle class="connection-beacon" cx="300" cy="536" r="3" />
+          <circle class="connection-beacon" cx="52" cy="300" r="3" />
+        </svg>
+        <button class="orbit-node orbit-node--top" type="button" data-orbit-node="data" aria-pressed="false" aria-label="DATA — данные и аналитика"><span class="node-dot"></span> DATA</button>
+        <button class="orbit-node orbit-node--right" type="button" data-orbit-node="crm" aria-pressed="false" aria-label="CRM — клиентские отношения"><span class="node-dot"></span> CRM</button>
+        <button class="orbit-node orbit-node--bottom" type="button" data-orbit-node="media" aria-pressed="false" aria-label="MEDIA — каналы и коммуникации"><span class="node-dot"></span> MEDIA</button>
+        <button class="orbit-node orbit-node--left" type="button" data-orbit-node="cx" aria-pressed="false" aria-label="CX — клиентский опыт"><span class="node-dot"></span> CX</button>
+        <div class="core-card glass-surface" id="ecosystem-core" aria-live="polite" aria-atomic="true">
           <div class="core-mark"><span></span><span></span><span></span><i></i></div>
-          <div class="core-caption">ONE CONNECTED SYSTEM</div>
-          <div class="core-name">commadotted<span>.</span></div>
-          <div class="core-line"></div>
-          <div class="core-meta"><span>IDEA</span><span>×</span><span>TECH</span><span>×</span><span>GROWTH</span></div>
+          <div class="core-content">
+            <div class="core-title-stack">
+              <div class="core-caption" data-core-caption>ONE CONNECTED SYSTEM</div>
+              <div class="core-name">commadotted<span>.</span></div>
+            </div>
+            <div class="core-line"></div>
+            <p class="core-detail" data-core-detail>Выберите точку орбиты, чтобы увидеть её роль в экосистеме.</p>
+            <div class="core-meta"><span>IDEA</span><span>×</span><span>TECH</span><span>×</span><span>GROWTH</span></div>
+          </div>
         </div>
         <div class="visual-caption glass-chip"><span class="caption-pulse"></span> CONNECT THE DOTS</div>
       </div>
@@ -156,16 +179,15 @@
   <footer class="site-footer" id="legal">
     <div class="footer-main">
       <a class="brand footer-brand" href="#about" aria-label="commadotted — наверх">
-        <img class="brand-mark" src="assets/mark.svg" alt="" width="30" height="30">
+        <img class="brand-mark" src="assets/comma.jpg" alt="" width="30" height="30">
         <span class="brand-name">commadotted<span class="brand-period">.</span></span>
       </a>
       <div class="footer-legal">
         <span>Сайт носит информационный характер и не является публичной офертой.</span>
-        <span>ИНН: <strong>[укажите ИНН компании]</strong></span>
       </div>
       <a class="made-by" href="#about">made by <strong>comma</strong><span>.</span></a>
     </div>
-    <div class="footer-bottom"><span>© <span data-year>2026</span> commadotted</span><a href="#about">BACK TO TOP ↑</a><span>BDM / MARTECH</span></div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> commadotted</span><a href="#about">в начало</a><span>BDM / MARTECH</span></div>
   </footer>
 
   <script src="app.js" defer></script>
