@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#09090a">
   <meta name="description" content="commadotted — BDM MarTech: стратегия, технологии и маркетинговые коммуникации в одной системе.">
-  <title>commadotted — BDM MarTech</title>
+  <title>commadotted v3 — BDM MarTech</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="128x128">
   <link rel="apple-touch-icon" href="assets/favicon.png" sizes="128x128">
   <link rel="stylesheet" href="styles.css">
@@ -19,7 +19,7 @@
     <div class="header-inner glass-surface">
       <a class="brand" href="#about" aria-label="commadotted — на главную">
         <img class="brand-mark" src="assets/comma.jpg" alt="" width="34" height="34">
-        <span class="brand-name">commadotted<span class="brand-period">.</span></span>
+        <span class="brand-name">commadotted<span class="page-progress" data-page-progress role="progressbar" aria-label="Прогресс прокрутки страницы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="page-progress-fill"></span></span></span>
       </a>
 
       <nav class="primary-nav" id="primary-nav" aria-label="Основная навигация">
@@ -32,7 +32,7 @@
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="primary-nav" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
-        <button class="help-button" id="help-button" type="button" aria-label="Открыть контакты" aria-controls="contact-panel" aria-expanded="false">?</button>
+        <button class="help-button" id="help-button" type="button" aria-label="Открыть контакты" aria-controls="contact-panel" aria-expanded="false"><span class="help-glyph" aria-hidden="true">?</span></button>
       </div>
 
       <section class="contact-panel glass-surface" id="contact-panel" aria-label="Контакты" hidden>
@@ -74,10 +74,10 @@
     <section class="section hero-section" id="about" aria-labelledby="hero-title">
       <div class="hero-copy reveal">
         <h1 id="hero-title">Соединяем<br>маркетинг с <span class="gradient-word">технологиями.</span></h1>
-        <p class="hero-lead">commadotted помогает выстраивать маркетинг как связанную систему: от стратегии и клиентского опыта до данных, автоматизации и роста.</p>
+        <p class="hero-lead">Мы помогаем выстроить маркетинг как связанную систему: от стратегии и клиентского опыта до данных, автоматизации и роста</p>
       </div>
 
-      <div class="hero-visual reveal" role="group" aria-label="Интерактивная визуальная схема экосистемы commadotted">
+      <div class="hero-visual" role="group" aria-label="интерактивная визуальная схема экосистемы commadotted">
         <div class="visual-orbit orbit-outer" aria-hidden="true"></div>
         <div class="visual-orbit orbit-inner" aria-hidden="true"></div>
         <div class="visual-glow" aria-hidden="true"></div>
@@ -98,23 +98,23 @@
           <circle class="connection-beacon" cx="300" cy="536" r="3" />
           <circle class="connection-beacon" cx="52" cy="300" r="3" />
         </svg>
-        <button class="orbit-node orbit-node--top" type="button" data-orbit-node="data" aria-pressed="false" aria-label="DATA — данные и аналитика"><span class="node-dot"></span> DATA</button>
-        <button class="orbit-node orbit-node--right" type="button" data-orbit-node="crm" aria-pressed="false" aria-label="CRM — клиентские отношения"><span class="node-dot"></span> CRM</button>
-        <button class="orbit-node orbit-node--bottom" type="button" data-orbit-node="media" aria-pressed="false" aria-label="MEDIA — каналы и коммуникации"><span class="node-dot"></span> MEDIA</button>
-        <button class="orbit-node orbit-node--left" type="button" data-orbit-node="cx" aria-pressed="false" aria-label="CX — клиентский опыт"><span class="node-dot"></span> CX</button>
+        <button class="orbit-node orbit-node--top" type="button" data-orbit-node="data" aria-pressed="false" aria-label="data — данные и аналитика"><span class="node-dot"></span> DATA</button>
+        <button class="orbit-node orbit-node--right" type="button" data-orbit-node="crm" aria-pressed="false" aria-label="crm — клиентские отношения"><span class="node-dot"></span> CRM</button>
+        <button class="orbit-node orbit-node--bottom" type="button" data-orbit-node="media" aria-pressed="false" aria-label="media — каналы и коммуникации"><span class="node-dot"></span> MEDIA</button>
+        <button class="orbit-node orbit-node--left" type="button" data-orbit-node="cx" aria-pressed="false" aria-label="cx — клиентский опыт"><span class="node-dot"></span> CX</button>
         <div class="core-card glass-surface" id="ecosystem-core" aria-live="polite" aria-atomic="true">
-          <div class="core-mark"><span></span><span></span><span></span><i></i></div>
-          <div class="core-content">
-            <div class="core-title-stack">
-              <div class="core-caption" data-core-caption>ONE CONNECTED SYSTEM</div>
-              <div class="core-name">commadotted<span>.</span></div>
-            </div>
-            <div class="core-line"></div>
-            <p class="core-detail" data-core-detail>Выберите точку орбиты, чтобы увидеть её роль в экосистеме.</p>
-            <div class="core-meta"><span>IDEA</span><span>×</span><span>TECH</span><span>×</span><span>GROWTH</span></div>
+          <div class="core-orbit" aria-hidden="true">
+            <span class="core-orbit-dot core-orbit-dot--pink"></span>
+            <span class="core-orbit-dot core-orbit-dot--violet"></span>
+            <span class="core-orbit-dot core-orbit-dot--blue"></span>
+            <span class="core-orbit-dot core-orbit-dot--silver"></span>
           </div>
+          <div class="core-caption" data-core-caption>единая система развития бизнеса</div>
+          <div class="core-line"></div>
+          <p class="core-detail" data-core-detail>Выберите точку орбиты, чтобы увидеть её роль в экосистеме.</p>
+          <div class="core-meta"><span>IDEA</span><span>×</span><span>TECH</span><span>×</span><span>GROWTH</span></div>
         </div>
-        <div class="visual-caption glass-chip"><span class="caption-pulse"></span> CONNECT THE DOTS</div>
+        <button class="visual-caption glass-chip" type="button" data-toggle-contacts aria-label="Открыть контакты" aria-controls="contact-panel" aria-expanded="false"><span class="caption-pulse" aria-hidden="true"></span><span>соедините эти точки</span></button>
       </div>
 
       <a class="scroll-cue" href="#service" aria-label="Прокрутить к сервису"><span></span> SCROLL TO EXPLORE</a>
@@ -149,7 +149,7 @@
           <span class="card-index">MEDIA / CX</span>
         </article>
         <article class="service-card glass-surface reveal">
-          <div class="card-topline"><span>04</span><span class="card-symbol">◌</span></div>
+          <div class="card-topline"><span>04</span><span class="card-symbol">≃</span></div>
           <h3>Данные<br>и аналитика</h3>
           <p>Соединяем данные и метрики, чтобы видеть картину целиком и принимать решения на основе фактов.</p>
           <span class="card-index">DATA / INSIGHTS</span>
@@ -163,12 +163,12 @@
           <span class="eyebrow">03 / ПРИНЦИПЫ РАБОТЫ</span>
           <h2 id="guarantee-title">Прозрачность —<br>на каждом <span class="gradient-word">этапе.</span></h2>
           <p>Надёжное сотрудничество начинается с ясных договорённостей. Фиксируем ожидания до старта и держим процесс открытым.</p>
-          <button class="text-link" type="button" data-open-contacts>Обсудить условия <span aria-hidden="true">↗</span></button>
+          <button class="text-link" type="button" data-open-contacts>Обсудить условия</button>
         </div>
         <div class="guarantee-list">
-          <div class="guarantee-item"><span class="check-mark">✓</span><div><h3>Понятный объём работ</h3><p>Согласуем задачи, этапы, зоны ответственности и ожидаемый результат.</p></div><span class="guarantee-number">01</span></div>
-          <div class="guarantee-item"><span class="check-mark">✓</span><div><h3>Прозрачный процесс</h3><p>Показываем статус работ, решения и согласованные показатели.</p></div><span class="guarantee-number">02</span></div>
-          <div class="guarantee-item"><span class="check-mark">✓</span><div><h3>Передача знаний</h3><p>Документируем настройки и передаём согласованные доступы и материалы.</p></div><span class="guarantee-number">03</span></div>
+          <div class="guarantee-item"><span class="check-mark" aria-label="Выполнено">✅︎</span><div><h3>Понятный объём работ</h3><p>Согласуем задачи, этапы, зоны ответственности и ожидаемый результат.</p></div><span class="guarantee-number">01</span></div>
+          <div class="guarantee-item"><span class="check-mark" aria-label="Выполнено">✅︎</span><div><h3>Прозрачный процесс</h3><p>Показываем статус работ, решения и согласованные показатели.</p></div><span class="guarantee-number">02</span></div>
+          <div class="guarantee-item"><span class="check-mark" aria-label="Выполнено">✅︎</span><div><h3>Передача знаний</h3><p>Документируем настройки и передаём согласованные доступы и материалы.</p></div><span class="guarantee-number">03</span></div>
           <p class="guarantee-disclaimer">Сроки, KPI, состав работ и юридические условия закрепляются в договоре и зависят от выбранного проекта.</p>
         </div>
         <div class="guarantee-watermark" aria-hidden="true">C<span>.</span></div>
@@ -180,14 +180,15 @@
     <div class="footer-main">
       <a class="brand footer-brand" href="#about" aria-label="commadotted — наверх">
         <img class="brand-mark" src="assets/comma.jpg" alt="" width="30" height="30">
-        <span class="brand-name">commadotted<span class="brand-period">.</span></span>
+        <span class="brand-name">commadotted</span>
       </a>
       <div class="footer-legal">
         <span>Сайт носит информационный характер и не является публичной офертой.</span>
+        
       </div>
       <a class="made-by" href="#about">made by <strong>comma</strong><span>.</span></a>
     </div>
-    <div class="footer-bottom"><span>© <span data-year>2026</span> commadotted</span><a href="#about">в начало</a><span>BDM / MARTECH</span></div>
+    <div class="footer-bottom"><span>© commadotted, <span data-year>2026</span></span><a href="#about">в начало</a><span>BDM / MARTECH</span></div>
   </footer>
 
   <script src="app.js" defer></script>

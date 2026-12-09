@@ -1,4 +1,4 @@
-/* commadotted v2 — cleaned static implementation, no external dependencies. */
+/* commadotted v3 — interactive static implementation, no external dependencies. */
 
 const CONTACTS = {
   phone: { label: '+79033547258', href: 'tel:+79033547258' },
@@ -9,6 +9,8 @@ const CONTACTS = {
 };
 
 const helpButton = document.querySelector('#help-button');
+const visualCaptionToggle = document.querySelector('[data-toggle-contacts]');
+const contactToggleControls = [helpButton, visualCaptionToggle].filter(Boolean);
 const contactPanel = document.querySelector('#contact-panel');
 const panelClose = document.querySelector('#panel-close');
 const menuToggle = document.querySelector('#menu-toggle');
@@ -29,6 +31,10 @@ let contactCloseTimer = null;
 
 function setText(element, value) {
   if (element) element.textContent = value;
+}
+
+function syncContactToggleState(expanded) {
+  contactToggleControls.forEach((control) => control.setAttribute('aria-expanded', String(expanded)));
 }
 
 function applyContactSettings() {
@@ -67,7 +73,7 @@ function closeContacts(restoreFocus = false) {
   contactPanel.classList.add('is-closing');
   contactPanel.setAttribute('aria-hidden', 'true');
   document.body.classList.add('contacts-closing');
-  helpButton.setAttribute('aria-expanded', 'false');
+  syncContactToggleState(false);
 
   if (restoreFocus || contactPanel.contains(document.activeElement)) {
     helpButton.focus({ preventScroll: true });
@@ -93,7 +99,7 @@ function openContacts() {
   contactPanel.hidden = false;
   document.body.classList.remove('contacts-closing');
   document.body.classList.add('contacts-open');
-  helpButton.setAttribute('aria-expanded', 'true');
+  syncContactToggleState(true);
   panelClose.focus({ preventScroll: true });
 }
 
@@ -114,13 +120,14 @@ function toggleMenu() {
 }
 
 helpButton.addEventListener('click', toggleContacts);
+visualCaptionToggle?.addEventListener('click', toggleContacts);
 panelClose.addEventListener('click', () => closeContacts(true));
 menuToggle.addEventListener('click', toggleMenu);
 document.querySelectorAll('[data-open-contacts]').forEach((button) => button.addEventListener('click', openContacts));
 primaryNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 
 document.addEventListener('pointerdown', (event) => {
-  if (!contactPanel.hidden && !contactPanel.contains(event.target) && !helpButton.contains(event.target)) closeContacts();
+  if (!contactPanel.hidden && !contactPanel.contains(event.target) && !contactToggleControls.some((control) => control.contains(event.target))) closeContacts();
   if (primaryNav.classList.contains('is-open') && !primaryNav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
 });
 
@@ -171,7 +178,7 @@ const orbitDetails = {
   }
 };
 const defaultCoreContent = {
-  caption: 'ONE CONNECTED SYSTEM',
+  caption: 'единая система развития бизнеса',
   detail: 'Выберите точку орбиты, чтобы увидеть её роль в экосистеме.'
 };
 
@@ -190,7 +197,6 @@ function selectOrbitNode(node) {
     node.setAttribute('aria-pressed', 'true');
     node.classList.add('is-active');
   }
-  coreCard?.classList.toggle('has-selection', !isAlreadySelected);
   setText(coreCaption, content.caption);
   setText(coreDetail, content.detail);
 
@@ -202,20 +208,50 @@ function selectOrbitNode(node) {
 
 orbitNodes.forEach((node) => node.addEventListener('click', () => selectOrbitNode(node)));
 
-// Interactive sheen is enabled only for mouse/trackpad devices.
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  document.querySelectorAll('.glass-surface').forEach((surface) => {
-    surface.addEventListener('pointermove', (event) => {
-      const bounds = surface.getBoundingClientRect();
-      surface.style.setProperty('--glass-x', `${event.clientX - bounds.left}px`);
-      surface.style.setProperty('--glass-y', `${event.clientY - bounds.top}px`);
-    }, { passive: true });
-    surface.addEventListener('pointerleave', () => {
-      surface.style.removeProperty('--glass-x');
-      surface.style.removeProperty('--glass-y');
-    }, { passive: true });
-  });
+// Pointer feedback uses one shared state class. The pressed state enters quickly;
+// removing it returns to the longer resting transition defined in CSS.
+const pressableSelector = '.glass-surface, .glass-chip, .service-card, .orbit-node, .help-button, .menu-toggle, .panel-close, .text-link, .contact-row';
+let pressedElement = null;
+function clearPressedElement() {
+  if (!pressedElement) return;
+  pressedElement.classList.remove('is-pressed', 'is-touched');
+  pressedElement = null;
 }
+document.addEventListener('pointerdown', (event) => {
+  const target = event.target instanceof Element ? event.target.closest(pressableSelector) : null;
+  if (!target) return;
+  clearPressedElement();
+  pressedElement = target;
+  pressedElement.classList.add('is-pressed');
+  if (pressedElement.classList.contains('glass-surface')) pressedElement.classList.add('is-touched');
+}, { passive: true });
+document.addEventListener('pointerup', clearPressedElement, { passive: true });
+document.addEventListener('pointercancel', clearPressedElement, { passive: true });
+window.addEventListener('blur', clearPressedElement);
 
 setText(document.querySelector('[data-year]'), String(new Date().getFullYear()));
 applyContactSettings();
+
+
+// Inline page-scroll indicator positioned where the former brand period lived.
+const pageProgressElements = [...document.querySelectorAll('[data-page-progress]')];
+let pageProgressFrame = 0;
+function updatePageProgress() {
+  if (pageProgressFrame) return;
+  pageProgressFrame = window.requestAnimationFrame(() => {
+    pageProgressFrame = 0;
+    const scroller = document.scrollingElement || document.documentElement;
+    const maxScroll = Math.max(0, scroller.scrollHeight - window.innerHeight);
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / maxScroll)) : 0;
+    document.documentElement.style.setProperty('--page-scroll-progress', progress.toFixed(4));
+    pageProgressElements.forEach((element) => {
+      if (element.getAttribute('role') === 'progressbar') {
+        element.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+      }
+    });
+  });
+}
+window.addEventListener('scroll', updatePageProgress, { passive: true });
+window.addEventListener('resize', updatePageProgress, { passive: true });
+window.addEventListener('orientationchange', updatePageProgress, { passive: true });
+updatePageProgress();
